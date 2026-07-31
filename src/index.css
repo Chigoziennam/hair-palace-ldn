@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-shell-100 font-sans text-plum-800 antialiased;
+    overflow-x: hidden;
+  }
+  /* Fraunces is a variable soft-serif — softness dialled up, optical size set
+     for display. This is what makes the headings feel couture rather than corporate. */
+  .font-display {
+    font-variation-settings: 'SOFT' 40, 'WONK' 1, 'opsz' 40;
+  }
+  ::selection {
+    @apply bg-rose-300 text-plum-900;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-shell-200;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-rose-200;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-rose-400;
+  }
+}
+
+@layer components {
+  /* Frosted, not glassy-dark — on a pale page the card has to lift with light. */
+  .glass {
+    @apply border border-white/70 bg-white/65 shadow-lift backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply border border-white/80 bg-white/85 shadow-lift backdrop-blur-2xl;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2
+      focus-visible:ring-offset-shell-100 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-rose-500 via-rose-500 to-rose-600 text-white shadow-petal
+      hover:brightness-110 active:scale-[0.98];
+  }
+  /* The gold button — used for the single most important "Palace" moment per view. */
+  .btn-gold {
+    @apply btn bg-gradient-to-r from-champagne-300 via-champagne-400 to-champagne-500 text-plum-900 shadow-gold
+      hover:brightness-105 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn border border-plum-900/12 bg-white/60 text-plum-700 hover:border-rose-400 hover:bg-white active:scale-[0.98];
+  }
+  .btn-ink {
+    @apply btn bg-plum-900 text-shell-100 hover:bg-plum-800 active:scale-[0.98];
+  }
+  .eyebrow {
+    @apply text-[0.7rem] font-bold uppercase tracking-[0.28em] text-rose-500;
+  }
+  .h-display {
+    @apply font-display font-semibold leading-[1.04] tracking-[-0.01em] text-plum-900;
+  }
+  .card {
+    @apply glass rounded-[1.75rem] p-6 transition hover:-translate-y-0.5 hover:border-rose-200 hover:shadow-petal;
+  }
+  .field {
+    @apply w-full rounded-2xl border border-plum-900/12 bg-white px-4 py-3 text-sm text-plum-900
+      placeholder:text-plum-400 focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-200;
+  }
+  .chip {
+    @apply rounded-full border border-plum-900/12 bg-white/70 px-4 py-2 text-xs font-semibold text-plum-600 transition
+      hover:border-rose-400 hover:text-plum-900;
+  }
+  .chip-on {
+    @apply border-rose-500 bg-rose-500 text-white hover:text-white;
+  }
+  /* The sakura-to-gold shine. Two or three times a page, never more. */
+  .gilt {
+    @apply bg-gradient-to-r from-rose-500 via-rose-400 to-champagne-400 bg-clip-text text-transparent;
+  }
+  /* Pure gold text — the "Palace" wordmark and a couple of accents. */
+  .gold {
+    @apply bg-gradient-to-br from-champagne-300 via-champagne-400 to-champagne-500 bg-clip-text text-transparent;
+  }
+  .price {
+    @apply font-display font-semibold tabular-nums text-rose-600;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-bar {
+    scrollbar-width: none;
+  }
+  .no-bar::-webkit-scrollbar {
+    display: none;
+  }
+  /* A faint paper tooth. On a near-white page a flat background looks like an
+     unstyled div; this is what makes it read as a printed card. */
+  .tooth::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.25'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
